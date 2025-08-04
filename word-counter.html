@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Word Counter</title>
+  <style>
+    body { font-family: sans-serif; padding: 2rem; max-width: 700px; margin: auto; }
+    textarea, input { width: 100%; padding: 0.5rem; margin-bottom: 1rem; }
+    .result { margin-top: 1rem; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Word & Character Counter</h1>
+  
+<textarea id="text-input" oninput="countWords()" placeholder="Type or paste your text here..."></textarea>
+<p>Words: <span id="word-count">0</span></p>
+<p>Characters: <span id="char-count">0</span></p>
+<script>
+function countWords() {
+  const text = document.getElementById("text-input").value;
+  const wordCount = text.trim().split(/\s+/).filter(Boolean).length;
+  const charCount = text.length;
+  document.getElementById("word-count").innerText = wordCount;
+  document.getElementById("char-count").innerText = charCount;
+}
+</script>
+
+  <div style="margin-top:2rem; border-top:1px solid #ccc; padding-top:1rem;">
+    <p>🔗 Try Grammarly to improve your writing: <a href="https://www.anrdoezrs.net/click-12345678-12345678" target="_blank">Sign up here</a></p>
+  </div>
+</body>
+</html>

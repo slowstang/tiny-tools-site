@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BMI Calculator</title>
+  <style>
+    body { font-family: sans-serif; padding: 2rem; max-width: 700px; margin: auto; }
+    textarea, input { width: 100%; padding: 0.5rem; margin-bottom: 1rem; }
+    .result { margin-top: 1rem; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>BMI Calculator</h1>
+  
+<label for="weight">Weight (kg):</label>
+<input type="number" id="weight">
+<label for="height">Height (cm):</label>
+<input type="number" id="height">
+<button onclick="calculateBMI()">Calculate</button>
+<div class="result" id="bmi-result"></div>
+<script>
+function calculateBMI() {
+  const weight = parseFloat(document.getElementById("weight").value);
+  const height = parseFloat(document.getElementById("height").value) / 100;
+  const bmi = (weight / (height * height)).toFixed(2);
+  document.getElementById("bmi-result").innerText = "Your BMI is " + bmi;
+}
+</script>
+
+  <div style="margin-top:2rem; border-top:1px solid #ccc; padding-top:1rem;">
+    <p>🔗 Try Grammarly to improve your writing: <a href="https://www.anrdoezrs.net/click-12345678-12345678" target="_blank">Sign up here</a></p>
+  </div>
+</body>
+</html>
